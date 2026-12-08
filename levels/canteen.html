@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>第四关 · 食堂 | SEU计划通</title>
+  <meta name="description" content="SEU计划通第四关：食堂高峰。排队、打饭、找座位，还要祈祷热门窗口没售罄。">
+  <meta property="og:title" content="第四关 · 食堂 | SEU计划通">
+  <meta property="og:description" content="排队 40 分钟，轮到你时，阿姨说：最后一份刚打完。">
+  <meta property="og:image" content="../assets/images/seu-dinner%20hall/BHJGHCDDHIBJE-d2DOomNZ4J.png">
+  <link rel="icon" href="../assets/images/seu-official/seu-badge.jpg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/level.css">
+</head>
+<body class="level-page">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav is-scrolled" id="nav">
+    <a class="brand" href="../index.html" aria-label="返回 SEU计划通 主页">
+      <img class="brand-badge" src="../assets/images/seu-official/seu-badge.jpg" alt="">
+      <span class="brand-text">计划通</span>
+    </a>
+    <div class="level-nav">
+      <span class="level-chip">LEVEL 04</span>
+      <a class="nav-back" href="../index.html">返回主页</a>
+    </div>
+  </header>
+
+  <main class="level-stage" id="top">
+    <div class="stage-bg" aria-hidden="true">
+      <div class="stage-layer is-active" style="background-image:url('../assets/images/seu-dinner%20hall/BHJGHCDDHIBJE-d2DOomNZ4J.png')"></div>
+      <div class="stage-layer" style="background-image:url('../assets/images/seu-dinner%20hall/BHJGHCDECFEIJ-zQDu4o1uSM.png')"></div>
+      <div class="stage-layer" style="background-image:url('../assets/images/seu-dinner%20hall/BHJGHCDEBGJAC-mviGTudVHr.png');background-position:center top"></div>
+    </div>
+    <div class="stage-overlay" aria-hidden="true"></div>
+
+    <div class="stage-content">
+      <div class="level-heading">
+        <p class="eyebrow">LEVEL 04 / 食堂高峰</p>
+        <h1>食堂</h1>
+        <p class="level-subtitle">排队 40 分钟，轮到你时，阿姨说：最后一份刚打完。</p>
+        <p class="level-desc">你只想吃顿饭。食堂只想让你体验一下什么叫人山人海。</p>
+      </div>
+
+      <aside class="mission-panel" aria-label="关卡任务与状态">
+        <div class="hud" aria-label="关卡状态">
+          <div class="hud-item">
+            <span class="hud-label">排队</span>
+            <strong>00:00</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">队伍</span>
+            <strong>0<small>人</small></strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">状态</span>
+            <strong class="is-waiting">待开始</strong>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <div class="build-stamp" aria-hidden="true">玩法<br>施工中</div>
+          <p class="mission-label">本关任务</p>
+          <p class="mission-text">在 12:00 前打到一份热饭，并抢到一个座位。</p>
+          <p class="mission-warning">注意：热门窗口随时售罄，阿姨的手速比你快。</p>
+          <button class="btn btn-primary" id="startBtn" type="button" disabled>开始排队 · 玩法开发中</button>
+          <p class="mission-hint">当前版本已搭好场景和背景，玩法将在下一步接入。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="scene-switcher">
+      <div class="scene-head">
+        <span>场景预览</span>
+        <small>点击切换背景</small>
+      </div>
+      <div class="scene-list" id="sceneList">
+        <button class="scene-card is-active" type="button" data-scene="食堂大厅" aria-pressed="true">
+          <img src="../assets/images/seu-dinner%20hall/BHJGHCDDHIBJE-d2DOomNZ4J.png" alt="" loading="lazy" decoding="async">
+          <span>食堂大厅</span>
+        </button>
+        <button class="scene-card" type="button" data-scene="打饭窗口" aria-pressed="false">
+          <img src="../assets/images/seu-dinner%20hall/BHJGHCDECFEIJ-zQDu4o1uSM.png" alt="" loading="lazy" decoding="async">
+          <span>打饭窗口</span>
+        </button>
+        <button class="scene-card" type="button" data-scene="用餐高峰" aria-pressed="false">
+          <img src="../assets/images/seu-dinner%20hall/BHJGHCDEBGJAC-mviGTudVHr.png" alt="" style="object-position:center top" loading="lazy" decoding="async">
+          <span>用餐高峰</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>SEU计划通 · 第四关 / 食堂</p>
+    <p><a class="footer-link" href="../index.html">返回主页</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/level.js"></script>
+</body>
+</html>

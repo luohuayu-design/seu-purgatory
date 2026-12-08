@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SEU计划通 · 东南大学校园生存游戏</title>
+  <meta name="description" content="SEU计划通：一款非官方、吐槽向的东南大学校园生存闯关游戏。校园跑、抢导师交流、选课、食堂……每一关，都是东大人的真实日常。">
+  <meta property="og:title" content="SEU计划通 · 东南大学校园生存游戏">
+  <meta property="og:description" content="计划好了一切，然后被校园系统计划了。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/seu-official/BHJGHCCAJFCEG-cfML1gtxTH.png">
+  <link rel="icon" href="assets/images/seu-official/seu-badge.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <img class="brand-badge" src="assets/images/seu-official/seu-badge.jpg" alt="">
+      <span class="brand-text">计划通</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#levels">关卡</a>
+      <a href="#about">关于</a>
+    </nav>
+    <span class="nav-badge">v0.1 · 开发中</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="游戏主视觉">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active" style="background-image:url('assets/images/seu-official/BHJGHCCAJFCEG-cfML1gtxTH.png')"></div>
+        <div class="hero-slide" style="background-image:url('assets/images/seu-official/BHJGHCCAFFEIB-zgaTKFkC8A.png')"></div>
+        <div class="hero-slide" style="background-image:url('assets/images/seu-official/BHJGHCCAIEDGD-rNsqx4XFy2.png')"></div>
+        <div class="hero-slide" style="background-image:url('assets/images/seu-official/BHJGHCCAIJIGE-T6Z9DVE4kt.png')"></div>
+        <div class="hero-slide" style="background-image:url('assets/images/seu-official/BHJGHCCAGDGEE-pRDYZwZ7pp.png')"></div>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <img src="assets/images/seu-official/seu-badge.jpg" alt="东南大学校徽">
+        </div>
+        <p class="eyebrow">东南大学 · 非官方校园生存游戏</p>
+        <h1 class="title">
+          <span class="title-en">SEU</span>
+          <span class="title-cn">计划通</span>
+        </h1>
+        <p class="tagline">计划好了一切，<br>然后被校园系统计划了。</p>
+        <p class="intro">从校园跑到抢导师交流，从选课到食堂——每一关，都是东大人的真实日常。</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#levels">开始闯关</a>
+          <button class="btn btn-ghost" id="randomLevelBtn" type="button">随机一关</button>
+        </div>
+
+        <div class="hero-meta">
+          <span>4 个关卡</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>1 个校园</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>无数次计划通</span>
+        </div>
+      </div>
+
+      <div class="hero-stamp" aria-hidden="true">计划<br>通</div>
+
+      <a class="scroll-cue" href="#levels" aria-label="向下查看关卡">
+        <span>向下</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+
+      <div class="slide-dots" id="slideDots" aria-label="切换背景图片"></div>
+    </section>
+
+    <section class="levels" id="levels">
+      <div class="section-head reveal">
+        <p class="section-kicker">LEVELS / 关卡</p>
+        <h2>东大生存图鉴</h2>
+        <p class="section-desc">每一个关卡，都来自一句“这不是很正常吗”。</p>
+      </div>
+
+      <div class="level-grid">
+        <a class="level-card reveal" href="levels/track.html" data-level="校园跑" aria-label="进入校园跑关卡">
+          <div class="level-bg" aria-hidden="true" style="background-image:url('assets/images/seu-official/BHJGHCCAGDGEE-pRDYZwZ7pp.png')"></div>
+          <div class="level-content">
+            <span class="level-num">01</span>
+            <h3>校园跑</h3>
+            <p>你跑完了 1.2 km，小程序说：网络异常，成绩未上传。</p>
+            <div class="level-foot">
+              <span class="tag">耐力</span>
+              <span class="tag">心态</span>
+              <span class="status">进入关卡</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="level-card reveal" href="levels/mentor.html" data-level="抢导师交流" aria-label="进入抢导师交流关卡">
+          <div class="level-bg" aria-hidden="true" style="background-image:url('assets/images/seu-mentor/banner-1.jpg')"></div>
+          <div class="level-content">
+            <span class="level-num">02</span>
+            <h3>抢导师交流</h3>
+            <p>12:30 开放选导师，12:29:59 你还在刷新，12:30:00 名额已满。</p>
+            <div class="level-foot">
+              <span class="tag">手速</span>
+              <span class="tag">网速</span>
+              <span class="status">进入关卡</span>
+            </div>
+          </div>
+        </a>
+
+        <article class="level-card reveal" data-level="选课系统" tabindex="0" role="button" aria-label="选课系统关卡，开发中">
+          <div class="level-bg" aria-hidden="true" style="background-image:url('assets/images/seu-official/BHJGHCCAHBIAJ-GWontmRFOu.png')"></div>
+          <div class="level-content">
+            <span class="level-num">03</span>
+            <h3>选课系统</h3>
+            <p>教务系统：当前访问人数过多，请稍后再试。你：已经 later 了三年。</p>
+            <div class="level-foot">
+              <span class="tag">玄学</span>
+              <span class="tag">耐心</span>
+              <span class="status">开发中</span>
+            </div>
+          </div>
+        </article>
+
+        <a class="level-card reveal" href="levels/canteen.html" data-level="食堂高峰" aria-label="进入食堂高峰关卡">
+          <div class="level-bg" aria-hidden="true" style="background-image:url('assets/images/seu-dinner%20hall/BHJGHCDDHIBJE-d2DOomNZ4J.png')"></div>
+          <div class="level-content">
+            <span class="level-num">04</span>
+            <h3>食堂高峰</h3>
+            <p>排队 40 分钟，轮到你时，阿姨说：同学，最后一份刚打完。</p>
+            <div class="level-foot">
+              <span class="tag">排队</span>
+              <span class="tag">运气</span>
+              <span class="status">进入关卡</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <p class="levels-note reveal">更多关卡施工中。想先吐槽哪一关？欢迎在班级网站留言。</p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner reveal">
+        <p class="section-kicker">ABOUT / 关于</p>
+        <h2>这不是官方，<br>这是我们的日常。</h2>
+        <p class="about-text">《SEU计划通》是一款非官方、纯吐槽向的校园生存小游戏。所有关卡灵感都来自东南大学学生的真实经历，如有雷同，说明大家都被计划了。</p>
+        <p class="disclaimer">非官方学生作品，与东南大学官方无关，仅供娱乐。</p>
+        <p class="credit">策划 / 开发 / 吐槽：落花雨</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>SEU计划通 · v0.1</p>
+    <p>Made by 落花雨</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
