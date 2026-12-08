@@ -106,7 +106,7 @@
 }
 
 /* 顶部导航下拉：悬停或点击展开 */
-.admin-page .layui-nav-item:hover > .layui-nav-child,
+.admin-page .layui-header .layui-nav-item:hover > .layui-nav-child,
 .admin-page .layui-nav-item.layui-nav-itemed > .layui-nav-child {
   display: block;
 }
