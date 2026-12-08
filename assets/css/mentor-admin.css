@@ -1,4 +1,4 @@
-/* ---------- 个人中心：layui 后台壳内的内容页 ---------- */
+/* ---------- 微服务后台：个人中心 / 我的报名 ---------- */
 
 .admin-page {
   background: #f8f8f8;
@@ -13,156 +13,277 @@
   padding: 15px;
 }
 
-.admin-breadcrumb {
-  margin-bottom: 15px;
-  color: #999;
+.admin-table-wrap {
+  overflow-x: auto;
+  padding: 0 15px 15px;
+  border: 1px solid #eee;
+  background: #fff;
+}
+
+.admin-table {
+  min-width: 1150px;
+  margin: 0;
+  table-layout: fixed;
+  color: #666;
   font-size: 12px;
 }
 
-.admin-page .layui-card {
-  border-radius: 2px;
-}
-
-.admin-page .layui-card-header {
+.admin-table thead th {
+  padding: 10px 8px;
+  border-color: #eee;
+  background: #f2f2f2;
   color: #333;
-  font-size: 15px;
-}
-
-.admin-card-note {
-  float: right;
-  color: #999;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
+.admin-table tbody td {
+  padding: 10px 8px;
+  border-color: #eee;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.admin-table .admin-title {
+  color: #333;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+.admin-status {
+  font-size: 12px;
+}
+
+.admin-status.is-wait {
+  color: #d9786e;
+}
+
+.admin-status.is-uploaded {
+  color: #3c9d5d;
+}
+
+.admin-ops a {
+  margin-right: 8px;
+  color: #327be4;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-ops a:hover {
+  text-decoration: underline;
+}
+
+/* 侧栏底部版权 */
+.admin-side-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  background: #327be4;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.admin-side-footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.admin-side-footer a:hover {
+  text-decoration: underline;
+}
+
+.admin-page .layui-side-scroll {
+  height: calc(100% - 62px);
+}
+
+/* 顶部导航下拉：悬停或点击展开 */
+.admin-page .layui-nav-item:hover > .layui-nav-child,
+.admin-page .layui-nav-item.layui-nav-itemed > .layui-nav-child {
+  display: block;
+}
+
+/* 浮动按钮 */
+.admin-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-float-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e6e6e6;
+  border-radius: 50%;
+  background: #fff;
+  color: #327be4;
+  font-size: 16px;
+  line-height: 34px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.admin-float-btn:hover {
+  background: #327be4;
+  color: #fff;
+}
+
+/* 轻提示 */
+.admin-toast {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  z-index: 2500;
+  padding: 8px 18px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  transform: translateX(-50%);
+}
+
+.admin-toast[hidden] {
+  display: none;
+}
+
+/* 弹窗 */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+}
+
+.admin-modal[hidden] {
+  display: none;
+}
+
+.admin-modal-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.admin-modal-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(460px, calc(100vw - 40px));
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%);
+}
+
+.admin-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-modal-head strong {
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-modal-close {
+  border: 0;
+  background: transparent;
+  color: #999;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.admin-modal-body {
+  padding: 16px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.admin-modal-body p {
+  margin: 0 0 8px;
+}
+
+.admin-modal-body p:last-child {
+  margin-bottom: 0;
+}
+
+.admin-modal-foot {
+  padding: 10px 16px;
+  border-top: 1px solid #f0f0f0;
+  text-align: right;
+}
+
+/* 个人中心弹窗内容 */
 .admin-profile {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 4px 0 16px;
-  border-bottom: 1px solid #eee;
+  gap: 14px;
 }
 
-.admin-avatar {
-  flex: 0 0 auto;
-  width: 80px;
-  height: 80px;
+.admin-profile img {
+  width: 64px;
+  height: 64px;
   border: 2px solid #327be4;
   border-radius: 50%;
   background: #fff;
   object-fit: cover;
 }
 
-.admin-profile-text h2 {
+.admin-profile h3 {
   margin: 0;
   color: #333;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.admin-profile-text p {
-  margin: 4px 0 0;
-  color: #888;
-  font-size: 12px;
-}
-
-.admin-profile .layui-badge {
-  margin-left: auto;
-}
-
-.admin-form {
-  margin-top: 16px;
-}
-
-.admin-form .layui-form-label {
-  width: 80px;
-  color: #666;
-  font-size: 12px;
-}
-
-.admin-form .layui-input-block {
-  margin-left: 110px;
-}
-
-.admin-form .layui-input {
-  height: 34px;
-  border-color: #eee;
-  background: #fbfbfb;
-  color: #666;
-  font-size: 12px;
-  line-height: 34px;
-}
-
-.admin-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.admin-stat {
-  padding: 14px;
-  border: 1px solid #eee;
-  background: #fbfbfb;
-}
-
-.admin-stat span {
-  display: block;
-  margin-bottom: 6px;
-  color: #999;
-  font-size: 11px;
-}
-
-.admin-stat strong {
-  display: block;
-  color: #333;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.admin-stat small {
-  margin-left: 2px;
-  color: #999;
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.admin-stat strong.is-warning {
-  color: #d9786e;
   font-size: 18px;
 }
 
-.admin-actions {
+.admin-profile p {
+  margin: 4px 0 0;
+  color: #999;
+  font-size: 12px;
+}
+
+.admin-info {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.admin-info div {
   display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.admin-page .layui-btn {
+  padding: 5px 0;
   font-size: 12px;
 }
 
-.admin-page .layui-btn-disabled {
-  background: #fbfbfb;
-  color: #c2c2c2;
-  cursor: not-allowed;
+.admin-info span:first-child {
+  width: 70px;
+  color: #999;
 }
 
-.admin-empty {
-  color: #999 !important;
-  font-size: 12px;
-  text-align: center;
+.admin-info span:last-child {
+  color: #333;
 }
 
-/* 顶部用户下拉：不依赖 layui.js，悬停展开 */
-.admin-page .layui-nav-item:hover > .layui-nav-child {
-  display: block;
-}
-
+/* 手机兜底：正常情况会被横屏桌面画布接管 */
 @media (max-width: 900px) {
   .layui-layout-admin .layui-logo {
     width: auto;
-    padding: 0 10px;
+    padding-left: 10px;
     text-align: left;
   }
 
@@ -179,46 +300,10 @@
   }
 
   .layui-layout-admin .layui-side {
-    top: 60px;
-    right: 0;
-    left: 0;
-    width: 100%;
-    height: 40px;
-    overflow: visible;
-    z-index: 998;
-  }
-
-  .layui-layout-admin .layui-side-scroll {
-    width: 100%;
-    height: 40px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .layui-layout-admin .layui-nav-tree {
-    display: flex;
-    width: 100%;
-  }
-
-  .layui-layout-admin .layui-nav-tree .layui-nav-item {
-    flex: 0 0 auto;
-    width: auto;
-    line-height: 40px;
-  }
-
-  .layui-layout-admin .layui-nav-tree .layui-nav-item > a {
-    height: 40px;
-    padding: 0 14px;
-    line-height: 40px;
-  }
-
-  #__leftCopyright {
-    display: none !important;
+    display: none;
   }
 
   .layui-layout-admin .layui-body {
-    top: 100px;
     left: 0;
   }
 
@@ -228,39 +313,6 @@
 }
 
 @media (max-width: 560px) {
-  .admin-profile {
-    flex-wrap: wrap;
-  }
-
-  .admin-profile .layui-badge {
-    margin-left: 0;
-  }
-
-  .admin-form .layui-form-label {
-    float: none;
-    width: auto;
-    padding: 0 0 6px;
-    text-align: left;
-  }
-
-  .admin-form .layui-input-block {
-    margin-left: 0;
-  }
-
-  .admin-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-actions {
-    flex-direction: column;
-  }
-
-  .admin-actions .layui-btn {
-    width: 100%;
-  }
-}
-
-@media (max-width: 380px) {
   .layui-layout-right .layui-nav-item:first-child {
     display: none;
   }

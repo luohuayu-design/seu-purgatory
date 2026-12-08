@@ -21,7 +21,9 @@
         <span class="logo-span" style="margin-left:5px;">微服务平台</span>
       </div>
       <ul class="layui-nav layui-layout-left" style="padding:0;">
-        <li class="layui-nav-item layui-this"><a href="mentor-admin.html">个人中心</a></li>
+        <li class="layui-nav-item layui-this">
+          <a href="javascript:;" data-toast="当前模块：微服务">微服务</a>
+        </li>
       </ul>
       <ul class="layui-nav layui-layout-right">
         <li class="layui-nav-item">
@@ -32,9 +34,17 @@
             <i class="layui-icon layui-icon-username"></i> <span>SEUer</span>
           </a>
           <dl class="layui-nav-child">
-            <dd>
-              <a href="../index.html"><i class="layui-icon layui-icon-close"></i> 退出</a>
-            </dd>
+            <dd><a href="javascript:;" data-action="profile"><i class="layui-icon layui-icon-set"></i> 个人中心</a></dd>
+            <dd><a href="../index.html"><i class="layui-icon layui-icon-close"></i> 退出</a></dd>
+          </dl>
+        </li>
+        <li class="layui-nav-item">
+          <a href="javascript:;"><i class="layui-icon layui-icon-app"></i> 全部菜单</a>
+          <dl class="layui-nav-child">
+            <dd><a href="mentor-admin.html">书院讲堂 · 我的报名</a></dd>
+            <dd><a href="mentor.html">导师制 · 抢导师交流</a></dd>
+            <dd><a href="javascript:;" data-toast="国际交流模块开发中">国际交流</a></dd>
+            <dd><a href="../index.html">返回游戏主页</a></dd>
           </dl>
         </li>
       </ul>
@@ -42,115 +52,132 @@
 
     <div class="layui-side layui-bg-black">
       <div class="layui-side-scroll">
-        <ul class="layui-nav layui-nav-tree" lay-shrink="all">
-          <li class="layui-nav-item layui-this"><a href="mentor-admin.html">个人中心</a></li>
-          <li class="layui-nav-item"><a href="#profile">我的信息</a></li>
-          <li class="layui-nav-item"><a href="#mentor">导师交流</a></li>
-          <li class="layui-nav-item"><a href="#records">预约记录</a></li>
-          <li class="layui-nav-item"><a href="mentor.html">返回抢导师交流</a></li>
-          <li class="layui-nav-item"><a href="../index.html">返回游戏主页</a></li>
+        <ul class="layui-nav layui-nav-tree" lay-shrink="all" id="adminMenu">
+          <li class="layui-nav-item layui-nav-itemed">
+            <a href="javascript:;"><i class="layui-icon layui-icon-read"></i> 书院讲堂</a>
+            <dl class="layui-nav-child">
+              <dd class="layui-this">
+                <a href="mentor-admin.html"><i class="layui-icon layui-icon-form"></i> 我的报名</a>
+              </dd>
+            </dl>
+          </li>
+          <li class="layui-nav-item">
+            <a href="javascript:;"><i class="layui-icon layui-icon-friends"></i> 导师制</a>
+            <dl class="layui-nav-child">
+              <dd><a href="mentor.html">抢导师交流</a></dd>
+              <dd><a href="javascript:;" data-toast="我的导师模块开发中">我的导师</a></dd>
+            </dl>
+          </li>
+          <li class="layui-nav-item">
+            <a href="javascript:;"><i class="layui-icon layui-icon-website"></i> 国际交流</a>
+            <dl class="layui-nav-child">
+              <dd><a href="javascript:;" data-toast="海外项目模块开发中">海外项目</a></dd>
+              <dd><a href="javascript:;" data-toast="我的申请模块开发中">我的申请</a></dd>
+            </dl>
+          </li>
         </ul>
       </div>
-      <div id="__leftCopyright">© 2026 东南大学吴健雄学院<br>SEU计划通 · 第二关</div>
+      <div class="admin-side-footer">
+        <div>© 2026 东南大学吴健雄学院</div>
+        <div>技术支持：<a href="https://www.xht100.cn/" target="_blank" rel="noopener">南京新慧团</a></div>
+      </div>
     </div>
 
     <div class="layui-body">
       <div class="admin-content">
-        <div class="admin-breadcrumb">首页 / 个人中心</div>
-
-        <div class="layui-card" id="profile">
-          <div class="layui-card-header">个人中心</div>
-          <div class="layui-card-body">
-            <div class="admin-profile">
-              <img class="admin-avatar" src="../assets/images/seu-official/seu-badge.jpg" alt="">
-              <div class="admin-profile-text">
-                <h2>SEUer</h2>
-                <p>吴健雄学院 · 2026级本科生</p>
-              </div>
-              <span class="layui-badge layui-bg-blue">已登录</span>
-            </div>
-            <form class="layui-form admin-form">
-              <div class="layui-form-item">
-                <label class="layui-form-label">学号</label>
-                <div class="layui-input-block">
-                  <input class="layui-input" type="text" value="2026XXXXXX" disabled>
-                </div>
-              </div>
-              <div class="layui-form-item">
-                <label class="layui-form-label">身份</label>
-                <div class="layui-input-block">
-                  <input class="layui-input" type="text" value="本科生" disabled>
-                </div>
-              </div>
-              <div class="layui-form-item">
-                <label class="layui-form-label">学院</label>
-                <div class="layui-input-block">
-                  <input class="layui-input" type="text" value="吴健雄学院" disabled>
-                </div>
-              </div>
-              <div class="layui-form-item">
-                <label class="layui-form-label">导师交流</label>
-                <div class="layui-input-block">
-                  <input class="layui-input" type="text" value="未预约" disabled>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <div class="layui-card" id="mentor">
-          <div class="layui-card-header">
-            导师交流
-            <span class="admin-card-note">12:30 开放</span>
-          </div>
-          <div class="layui-card-body">
-            <div class="admin-stats">
-              <div class="admin-stat">
-                <span>剩余名额</span>
-                <strong>0<small>/ 3</small></strong>
-              </div>
-              <div class="admin-stat">
-                <span>排队人数</span>
-                <strong>300<small>人</small></strong>
-              </div>
-              <div class="admin-stat">
-                <span>当前状态</span>
-                <strong class="is-warning">名额已满</strong>
-              </div>
-            </div>
-            <div class="admin-actions">
-              <a class="layui-btn" href="mentor.html">返回抢导师交流</a>
-              <button class="layui-btn layui-btn-disabled" type="button" disabled>预约导师交流 · 开发中</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="layui-card" id="records">
-          <div class="layui-card-header">我的预约记录</div>
-          <div class="layui-card-body">
-            <table class="layui-table">
-              <colgroup>
-                <col>
-                <col>
-                <col>
-              </colgroup>
-              <thead>
-                <tr>
-                  <th>导师</th>
-                  <th>交流时间</th>
-                  <th>状态</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="admin-empty" colspan="3">暂无预约记录</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="admin-table-wrap">
+          <table class="layui-table admin-table">
+            <colgroup>
+              <col style="width:210px">
+              <col style="width:120px">
+              <col style="width:120px">
+              <col style="width:120px">
+              <col style="width:70px">
+              <col style="width:70px">
+              <col style="width:80px">
+              <col style="width:80px">
+              <col style="width:50px">
+              <col style="width:80px">
+              <col style="width:150px">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>讲座题目</th>
+                <th>举办时间</th>
+                <th>报名开始时间</th>
+                <th>报名结束时间</th>
+                <th>报名名额</th>
+                <th>主讲人</th>
+                <th>报名结果</th>
+                <th>最终状态</th>
+                <th>分数</th>
+                <th>报告附件</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="admin-title">爱上南京，我们的城市我们的家</td>
+                <td>2026/11/06 18:30</td>
+                <td>2026/11/04 12:30</td>
+                <td>2026/11/06 12:00</td>
+                <td>900</td>
+                <td>胡阿祥</td>
+                <td><span class="admin-status is-wait">待审核</span></td>
+                <td><span class="admin-status is-uploaded">已上传</span></td>
+                <td></td>
+                <td></td>
+                <td class="admin-ops">
+                  <a href="javascript:;" data-action="upload" data-lecture="爱上南京，我们的城市我们的家">上传报告</a>
+                  <a href="javascript:;" data-action="signin" data-lecture="爱上南京，我们的城市我们的家">签到信息</a>
+                  <a href="javascript:;" data-action="detail" data-lecture="爱上南京，我们的城市我们的家">详情</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="admin-title">我们的国歌——《义勇军进行曲》背后的故事</td>
+                <td>2026/11/13 18:30</td>
+                <td>2026/11/09 12:30</td>
+                <td>2026/11/13 12:00</td>
+                <td>100</td>
+                <td>章世和</td>
+                <td><span class="admin-status is-wait">待审核</span></td>
+                <td><span class="admin-status is-uploaded">已上传</span></td>
+                <td></td>
+                <td></td>
+                <td class="admin-ops">
+                  <a href="javascript:;" data-action="upload" data-lecture="我们的国歌——《义勇军进行曲》背后的故事">上传报告</a>
+                  <a href="javascript:;" data-action="signin" data-lecture="我们的国歌——《义勇军进行曲》背后的故事">签到信息</a>
+                  <a href="javascript:;" data-action="detail" data-lecture="我们的国歌——《义勇军进行曲》背后的故事">详情</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="admin-toast" id="adminToast" role="status" hidden></div>
+
+  <div class="admin-modal" id="adminModal" hidden>
+    <div class="admin-modal-mask" data-close="1"></div>
+    <div class="admin-modal-box" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="admin-modal-head">
+        <strong id="adminModalTitle">提示</strong>
+        <button type="button" class="admin-modal-close" data-close="1" aria-label="关闭">×</button>
+      </div>
+      <div class="admin-modal-body" id="adminModalBody"></div>
+      <div class="admin-modal-foot">
+        <button type="button" class="layui-btn layui-btn-sm" data-close="1">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-float">
+    <button type="button" class="admin-float-btn" data-toast="客服功能开发中" title="客服">?</button>
+    <button type="button" class="admin-float-btn" id="adminBackTop" title="回到顶部">↑</button>
+  </div>
+
+  <script src="../assets/js/mentor-admin.js"></script>
 </body>
 </html>
