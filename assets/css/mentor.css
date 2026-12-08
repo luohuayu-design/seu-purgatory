@@ -59,18 +59,21 @@
 
 .head-portrait {
   float: left;
-  padding-top: 30px;
+  padding-top: 40px;
   padding-left: 20px;
 }
 
 .head-portrait img {
-  width: 102px;
-  height: 120px;
+  width: 80px;
+  height: 80px;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: #fff;
   object-fit: cover;
 }
 
 .login-in {
-  padding-top: 40px;
+  padding-top: 61px;
   padding-left: 130px;
 }
 
@@ -178,13 +181,13 @@
   }
 
   .head-portrait {
-    padding-top: 34px;
+    padding-top: 41px;
     padding-left: 14px;
   }
 
   .head-portrait img {
-    width: 76px;
-    height: 92px;
+    width: 72px;
+    height: 72px;
   }
 
   .login-box {
@@ -192,8 +195,8 @@
   }
 
   .login-in {
-    padding-top: 36px;
-    padding-left: 92px;
+    padding-top: 53px;
+    padding-left: 100px;
   }
 
   .login-in p {
@@ -222,16 +225,16 @@
 
   .head-portrait img {
     width: 64px;
-    height: 78px;
+    height: 64px;
   }
 
   .head-portrait {
-    padding-top: 42px;
+    padding-top: 45px;
   }
 
   .login-in {
-    padding-top: 38px;
-    padding-left: 84px;
+    padding-top: 53px;
+    padding-left: 92px;
   }
 
   .login-in p {
