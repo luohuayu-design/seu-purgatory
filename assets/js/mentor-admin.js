@@ -26,6 +26,12 @@
         event.preventDefault();
 
         if (item.closest(".layui-nav-tree")) {
+          var opening = !item.classList.contains("layui-nav-itemed");
+          if (opening) {
+            Array.prototype.forEach.call(item.parentNode.children, function (sibling) {
+              if (sibling !== item) sibling.classList.remove("layui-nav-itemed");
+            });
+          }
           item.classList.toggle("layui-nav-itemed");
           return;
         }
@@ -39,6 +45,36 @@
           }
         );
         item.classList.toggle("layui-nav-itemed");
+      });
+    }
+  );
+
+  /* 侧栏子菜单切换内容 */
+  var sections = document.querySelectorAll(".admin-page-section");
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-page]"),
+    function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var page = this.getAttribute("data-page");
+        var target = document.querySelector(
+          '.admin-page-section[data-page="' + page + '"]'
+        );
+        if (!target) return;
+
+        Array.prototype.forEach.call(sections, function (section) {
+          section.hidden = section !== target;
+        });
+
+        Array.prototype.forEach.call(
+          document.querySelectorAll("#adminMenu dd"),
+          function (dd) {
+            dd.classList.remove("layui-this");
+          }
+        );
+
+        var dd = this.closest("dd");
+        if (dd) dd.classList.add("layui-this");
       });
     }
   );

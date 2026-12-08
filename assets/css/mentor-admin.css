@@ -281,6 +281,162 @@
   color: #333;
 }
 
+/* ---------- 在线预约 / 我的预约 ---------- */
+
+.admin-page-section[hidden] {
+  display: none;
+}
+
+.admin-panel {
+  padding: 0 15px 15px;
+  border: 1px solid #eee;
+  background: #fff;
+}
+
+.admin-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0 10px;
+}
+
+.admin-filter label {
+  color: #666;
+  font-size: 13px;
+}
+
+.admin-select {
+  position: relative;
+  width: 150px;
+  height: 30px;
+  padding: 0 26px 0 10px;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px;
+  background: #fff;
+  color: #999;
+  font-size: 13px;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.admin-select .layui-icon {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  color: #c2c2c2;
+  font-size: 12px;
+}
+
+.admin-input {
+  width: 170px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px;
+  font-size: 13px;
+  outline: 0;
+}
+
+.admin-input::placeholder {
+  color: #c2c2c2;
+}
+
+.admin-icon-btn {
+  width: 40px;
+  height: 30px;
+  border: 0;
+  border-radius: 2px;
+  background: #327be4;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.admin-icon-btn.is-plain {
+  background: #327be4;
+  color: #fff;
+}
+
+.admin-appoint-table {
+  min-width: 980px;
+}
+
+.admin-appoint-table .admin-batch {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-tag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 2px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.admin-tag.is-ordered {
+  background: #f56c6c;
+}
+
+.admin-tag.is-full {
+  background: #ffb800;
+}
+
+.admin-tag.is-ended {
+  background: #f7ba2a;
+}
+
+.admin-op-btn {
+  display: inline-block;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 2px;
+  background: #327be4;
+  color: #fff;
+  font-size: 12px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.admin-op-btn:hover {
+  background: #2a6bcc;
+  color: #fff;
+}
+
+.admin-op-disabled {
+  margin-left: 6px;
+  color: #999;
+  font-size: 12px;
+}
+
+.admin-pager {
+  margin-top: 10px;
+}
+
+.admin-pager .layui-laypage {
+  margin: 0;
+}
+
+.admin-page-btn {
+  height: 30px;
+  margin-left: 10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: #327be4;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-pager .admin-page-btn {
+  background: #327be4;
+  border: 0;
+  color: #fff;
+}
+
 /* 竖屏手机兜底：正常会显示横屏提示遮罩 */
 @media (max-width: 900px) and (orientation: portrait) {
   .layui-layout-admin .layui-logo {

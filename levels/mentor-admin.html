@@ -55,15 +55,15 @@
             <a href="javascript:;"><i class="layui-icon layui-icon-read"></i> 书院讲堂</a>
             <dl class="layui-nav-child">
               <dd class="layui-this">
-                <a href="mentor-admin.html"><i class="layui-icon layui-icon-form"></i> 我的报名</a>
+                <a href="javascript:;" data-page="baoming"><i class="layui-icon layui-icon-form"></i> 我的报名</a>
               </dd>
             </dl>
           </li>
           <li class="layui-nav-item">
             <a href="javascript:;"><i class="layui-icon layui-icon-friends"></i> 导师制</a>
             <dl class="layui-nav-child">
-              <dd><a href="mentor.html">抢导师交流</a></dd>
-              <dd><a href="javascript:;" data-toast="我的导师模块开发中">我的导师</a></dd>
+              <dd><a href="javascript:;" data-page="zaixian"><i class="layui-icon layui-icon-date"></i> 在线预约</a></dd>
+              <dd><a href="javascript:;" data-page="wode"><i class="layui-icon layui-icon-form"></i> 我的预约</a></dd>
             </dl>
           </li>
           <li class="layui-nav-item">
@@ -83,6 +83,7 @@
 
     <div class="layui-body">
       <div class="admin-content">
+        <div class="admin-page-section" data-page="baoming">
         <div class="admin-table-wrap">
           <table class="layui-table admin-table">
             <colgroup>
@@ -150,6 +151,376 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        </div>
+
+        <div class="admin-page-section" data-page="zaixian" hidden>
+          <div class="admin-panel">
+            <div class="admin-filter">
+              <label>批次</label>
+              <div class="admin-select">请选择<i class="layui-icon layui-icon-down"></i></div>
+              <label>主讲人</label>
+              <input type="text" class="admin-input" placeholder="请输入主讲人姓名">
+              <button type="button" class="admin-icon-btn" aria-label="搜索"><i class="layui-icon layui-icon-search"></i></button>
+              <button type="button" class="admin-icon-btn is-plain" aria-label="重置"><i class="layui-icon layui-icon-refresh-3"></i></button>
+            </div>
+            <table class="layui-table admin-table admin-appoint-table">
+              <colgroup>
+                <col style="width:200px">
+                <col style="width:80px">
+                <col style="width:180px">
+                <col style="width:150px">
+                <col style="width:95px">
+                <col style="width:105px">
+                <col style="width:105px">
+                <col>
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>批次</th>
+                  <th>主讲人</th>
+                  <th>预约时间</th>
+                  <th>报名时间</th>
+                  <th>已预约人数</th>
+                  <th>最多预约人数</th>
+                  <th>预约状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
+                  <td>王海明</td>
+                  <td>2026-12-11 18:30-20:00</td>
+                  <td>2026-12-04 12:30:00</td>
+                  <td>80</td>
+                  <td>80</td>
+                  <td><span class="admin-tag is-ordered">已预约</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
+                  <td>李垚</td>
+                  <td>2026-12-11 16:45-18:15</td>
+                  <td>2026-12-04 12:30:00</td>
+                  <td>25</td>
+                  <td>25</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
+                  <td>贺传富</td>
+                  <td>2026-12-09 16:45-18:15</td>
+                  <td>2026-12-04 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
+                  <td>王帅</td>
+                  <td>2026-12-09 16:45-18:15</td>
+                  <td>2026-12-04 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
+                  <td>徐易</td>
+                  <td>2026-12-08 12:20-13:50</td>
+                  <td>2026-12-04 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第206期”</td>
+                  <td>刘康恒</td>
+                  <td>2026-12-03 18:30-20:00</td>
+                  <td>2026-11-27 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第206期”</td>
+                  <td>刘波</td>
+                  <td>2026-12-02 16:45-18:15</td>
+                  <td>2026-11-27 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第206期”</td>
+                  <td>叶莉华</td>
+                  <td>2026-12-02 16:45-18:15</td>
+                  <td>2026-11-27 12:30:00</td>
+                  <td>30</td>
+                  <td>30</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第206期”</td>
+                  <td>张宏泽</td>
+                  <td>2026-12-01 12:20-13:50</td>
+                  <td>2026-11-27 12:30:00</td>
+                  <td>25</td>
+                  <td>25</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第205期”</td>
+                  <td>吴熙</td>
+                  <td>2026-11-27 16:45-18:15</td>
+                  <td>2026-11-20 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第205期”</td>
+                  <td>黄睿扬</td>
+                  <td>2026-11-25 18:30-20:00</td>
+                  <td>2026-11-20 12:30:00</td>
+                  <td>7</td>
+                  <td>15</td>
+                  <td><span class="admin-tag is-ended">报名已结束</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第205期”</td>
+                  <td>刘帆</td>
+                  <td>2026-11-25 16:45-18:15</td>
+                  <td>2026-11-20 12:30:00</td>
+                  <td>6</td>
+                  <td>15</td>
+                  <td><span class="admin-tag is-ended">报名已结束</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第205期”</td>
+                  <td>尚靖凯</td>
+                  <td>2026-11-24 18:30-20:00</td>
+                  <td>2026-11-20 12:30:00</td>
+                  <td>19</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-ended">报名已结束</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第205期”</td>
+                  <td>孟骞</td>
+                  <td>2026-11-23 12:20-13:50</td>
+                  <td>2026-11-20 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第204期”</td>
+                  <td>陈鹏</td>
+                  <td>2026-11-20 16:45-18:15</td>
+                  <td>2026-11-13 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第204期”</td>
+                  <td>姚瀚植</td>
+                  <td>2026-11-20 16:45-18:15</td>
+                  <td>2026-11-13 12:30:00</td>
+                  <td>20</td>
+                  <td>20</td>
+                  <td><span class="admin-tag is-full">报名人数已满</span></td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="admin-pager">
+              <div class="layui-box layui-laypage layui-laypage-default">
+                <a href="javascript:;" class="layui-laypage-prev layui-disabled"><i class="layui-icon layui-icon-left"></i></a>
+                <span class="layui-laypage-curr"><em class="layui-laypage-em"></em><em>1</em></span>
+                <a href="javascript:;">2</a>
+                <a href="javascript:;">3</a>
+                <span class="layui-laypage-ellipsis">…</span>
+                <a href="javascript:;">68</a>
+                <a href="javascript:;" class="layui-laypage-next"><i class="layui-icon layui-icon-right"></i></a>
+                <span class="layui-laypage-skip">到第<input type="text" min="1" value="1" class="layui-input">页<button type="button" class="admin-page-btn">确定</button></span>
+                <span class="layui-laypage-count">共 1355 条</span>
+                <span class="layui-laypage-limits"><select lay-ignore><option value="20" selected>20 条/页</option></select></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-page-section" data-page="wode" hidden>
+          <div class="admin-panel">
+            <div class="admin-filter">
+              <label>批次</label>
+              <div class="admin-select">请选择<i class="layui-icon layui-icon-down"></i></div>
+              <label>主讲人</label>
+              <input type="text" class="admin-input" placeholder="请输入主讲人姓名">
+              <button type="button" class="admin-icon-btn" aria-label="搜索"><i class="layui-icon layui-icon-search"></i></button>
+              <button type="button" class="admin-icon-btn is-plain" aria-label="重置"><i class="layui-icon layui-icon-refresh-3"></i></button>
+            </div>
+            <table class="layui-table admin-table admin-appoint-table">
+              <colgroup>
+                <col style="width:320px">
+                <col style="width:90px">
+                <col style="width:360px">
+                <col style="width:90px">
+                <col style="width:130px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>批次</th>
+                  <th>主讲人</th>
+                  <th>预约时间</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
+                  <td>王海明</td>
+                  <td>2026-12-11 18:30:00-2026-12-11 20:00:00</td>
+                  <td><span class="admin-tag is-ordered">已预约</span></td>
+                  <td><a class="admin-op-btn" href="javascript:;">反馈</a><span class="admin-op-disabled">不可取消</span></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第206期”</td>
+                  <td>刘康恒</td>
+                  <td>2026-12-03 18:30:00-2026-12-03 20:00:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第204期”</td>
+                  <td>蔡子攀</td>
+                  <td>2026-11-19 18:30:00-2026-11-19 20:00:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第204期”</td>
+                  <td>陈天琪</td>
+                  <td>2026-11-17 18:30:00-2026-11-17 20:00:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第203期”</td>
+                  <td>吴俊</td>
+                  <td>2026-11-09 12:20:00-2026-11-09 13:50:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第203期”</td>
+                  <td>韩金广</td>
+                  <td>2026-11-12 12:20:00-2026-11-12 13:50:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第203期”</td>
+                  <td>孙振华</td>
+                  <td>2026-11-11 16:45:00-2026-11-11 18:15:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第203期”</td>
+                  <td>包贤强</td>
+                  <td>2026-11-10 18:30:00-2026-11-10 20:00:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第202期”</td>
+                  <td>吴涵玉</td>
+                  <td>2026-11-06 18:30:00-2026-11-06 20:00:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第202期”</td>
+                  <td>孙相国</td>
+                  <td>2026-11-06 14:00:00-2026-11-06 15:30:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第202期”</td>
+                  <td>任雨青</td>
+                  <td>2026-11-06 14:00:00-2026-11-06 15:30:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第201期”</td>
+                  <td>范雁</td>
+                  <td>2026-10-30 18:30:00-2026-10-30 20:00:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第200期”</td>
+                  <td>张川</td>
+                  <td>2026-10-19 12:20:00-2026-10-19 13:50:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第200期”</td>
+                  <td>冯锋</td>
+                  <td>2026-10-20 12:20:00-2026-10-20 13:50:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第200期”</td>
+                  <td>李嘉文</td>
+                  <td>2026-10-20 12:20:00-2026-10-20 13:50:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+                <tr>
+                  <td class="admin-batch">“健雄书院导师交流时间第200期”</td>
+                  <td>华梓良</td>
+                  <td>2026-10-23 18:30:00-2026-10-23 20:00:00</td>
+                  <td>预填写</td>
+                  <td><a class="admin-op-btn" href="javascript:;">预约</a></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="admin-pager">
+              <div class="layui-box layui-laypage layui-laypage-default">
+                <a href="javascript:;" class="layui-laypage-prev layui-disabled"><i class="layui-icon layui-icon-left"></i></a>
+                <span class="layui-laypage-curr"><em class="layui-laypage-em"></em><em>1</em></span>
+                <a href="javascript:;">2</a>
+                <a href="javascript:;" class="layui-laypage-next"><i class="layui-icon layui-icon-right"></i></a>
+                <span class="layui-laypage-skip">到第<input type="text" min="1" value="1" class="layui-input">页<button type="button" class="admin-page-btn">确定</button></span>
+                <span class="layui-laypage-count">共 25 条</span>
+                <span class="layui-laypage-limits"><select lay-ignore><option value="20" selected>20 条/页</option></select></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
