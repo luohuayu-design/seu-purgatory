@@ -503,10 +503,40 @@
 }
 
 .yuyue-timer {
+  display: inline-block;
+  transform-origin: left center;
   color: #327be4;
   font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.yuyue-timer.is-urgent {
+  animation: yuyueUrgent 0.55s ease-in-out infinite;
+}
+
+@keyframes yuyueUrgent {
+  0%,
+  100% {
+    transform: scale(1);
+    color: #327be4;
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.2);
+    color: #f56c6c;
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.06);
+    color: #ffb300;
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.24);
+    color: #f56c6c;
+    opacity: 0.35;
+  }
 }
 
 .yuyue-close {

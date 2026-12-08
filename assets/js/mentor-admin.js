@@ -270,7 +270,7 @@
   }
 
   function formatYuyueTime(centiseconds) {
-    var total = 4498500 + centiseconds;
+    var total = 4499000 + centiseconds;
     var cs = total % 100;
     var seconds = Math.floor(total / 100);
     var hh = Math.floor(seconds / 3600) % 24;
@@ -283,6 +283,7 @@
     if (yuyueTimer.hidden) return;
     var cs = Math.floor((performance.now() - yuyueStart) / 10);
     yuyueTimer.textContent = formatYuyueTime(cs);
+    yuyueTimer.classList.toggle("is-urgent", cs >= 700 && cs < 1000);
     yuyueRaf = requestAnimationFrame(tickYuyueTimer);
   }
 
@@ -300,7 +301,8 @@
 
     if (mode === "second") {
       yuyueStart = performance.now();
-      yuyueTimer.textContent = "12:29:45.00";
+      yuyueTimer.textContent = "12:29:50.00";
+      yuyueTimer.classList.remove("is-urgent");
       yuyueRaf = requestAnimationFrame(tickYuyueTimer);
     }
 
@@ -319,6 +321,7 @@
     if (!yuyueLayer) return;
     yuyueLayer.hidden = true;
     yuyueTimer.hidden = true;
+    yuyueTimer.classList.remove("is-urgent");
     hideYuyueSuggests();
     if (yuyueRaf) {
       cancelAnimationFrame(yuyueRaf);
@@ -364,7 +367,7 @@
 
     var elapsed = (performance.now() - yuyueStart) / 1000;
 
-    if (elapsed < 15) {
+    if (elapsed < 10) {
       showYuyueDialog(
         "预约失败: 不在可报名时间【2026-12-32 12:30至2026-12-32 13:30】内。"
       );
@@ -372,11 +375,11 @@
     }
 
     var success = false;
-    if (elapsed < 15.1) {
+    if (elapsed < 10.1) {
       success = true;
-    } else if (elapsed < 15.2) {
+    } else if (elapsed < 10.2) {
       success = Math.random() < 0.6;
-    } else if (elapsed < 15.3) {
+    } else if (elapsed < 10.3) {
       success = Math.random() < 0.2;
     }
 
