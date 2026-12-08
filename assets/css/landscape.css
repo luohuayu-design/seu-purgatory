@@ -1,0 +1,27 @@
+/* ---------- 手机横屏模式：用 1200px 桌面画布缩放显示 ---------- */
+
+html.landscape-pending body {
+  visibility: hidden;
+}
+
+html.landscape-active body {
+  overflow: hidden !important;
+  visibility: visible;
+}
+
+#landscape-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  background: #0b0f0d;
+  transform-origin: top left;
+}
+
+#landscape-shell iframe {
+  display: block;
+  border: 0;
+  background: #0b0f0d;
+  transform-origin: top left;
+}
