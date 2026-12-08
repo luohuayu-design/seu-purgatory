@@ -312,8 +312,13 @@
     var name = yuyueName.value.trim();
     var phone = yuyuePhone.value.trim();
 
-    if (!sno || !name || !/^1[3-9]\d{9}$/.test(phone)) {
+    if (!sno || !name || !phone) {
       showToast("没有填写完成");
+      return;
+    }
+
+    if (sno !== "213288888" || name !== "SEUer" || phone !== "18877776666") {
+      showToast("信息错误");
       return;
     }
 
