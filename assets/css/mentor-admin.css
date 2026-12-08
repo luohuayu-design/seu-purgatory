@@ -532,10 +532,25 @@
   padding: 26px 34px 20px;
 }
 
+.yuyue-hint {
+  margin: 0 0 14px;
+  color: #999;
+  font-size: 12px;
+}
+
+.yuyue-hint em {
+  color: #f56c6c;
+  font-style: normal;
+}
+
 .yuyue-form {
   display: flex;
   flex-wrap: wrap;
   gap: 18px 46px;
+}
+
+.yuyue-field-break {
+  flex-basis: 100%;
 }
 
 .yuyue-field {
@@ -548,7 +563,7 @@
   margin-right: 10px;
   color: #666;
   font-size: 13px;
-  text-align: right;
+  text-align: left;
   white-space: nowrap;
 }
 
