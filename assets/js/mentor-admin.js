@@ -317,7 +317,7 @@
       return;
     }
 
-    if (sno !== "213288888" || name !== "SEUer" || phone !== "18877776666") {
+    if (sno !== "61520000" || name !== "SEUer" || phone !== "18877776666") {
       showToast("信息错误");
       return;
     }
