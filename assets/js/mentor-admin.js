@@ -121,7 +121,7 @@
     return (
       '<div class="admin-profile">' +
       '<img src="../assets/images/seu-official/seu-badge.jpg" alt="">' +
-      "<div><h3>SEUer</h3><p>吴健雄学院 · 2026级本科生</p></div>" +
+      "<div><h3>落花雨</h3><p>吴健雄学院 · 2026级本科生</p></div>" +
       "</div>" +
       '<div class="admin-info">' +
       "<div><span>学号</span><span>2026XXXXXX</span></div>" +
@@ -353,7 +353,7 @@
       return;
     }
 
-    if (sno !== "61520000" || name !== "SEUer" || phone !== "18877776666") {
+    if (sno !== "61520000" || name !== "落花雨" || phone !== "18877776666") {
       showToast("信息错误");
       return;
     }
