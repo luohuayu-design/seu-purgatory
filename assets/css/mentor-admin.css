@@ -511,6 +511,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.yuyue-timer[hidden] {
+  display: none;
+}
+
 .yuyue-timer.is-urgent {
   animation: yuyueUrgent 0.55s ease-in-out infinite;
 }
