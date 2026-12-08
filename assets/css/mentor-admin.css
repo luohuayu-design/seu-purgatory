@@ -7,6 +7,7 @@
 .admin-page .layui-body {
   overflow-y: auto;
   background: #f8f8f8;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-content {
@@ -18,6 +19,7 @@
   padding: 0 15px 15px;
   border: 1px solid #eee;
   background: #fff;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-table {
@@ -279,8 +281,8 @@
   color: #333;
 }
 
-/* 手机兜底：正常情况会被横屏桌面画布接管 */
-@media (max-width: 900px) {
+/* 竖屏手机兜底：正常会显示横屏提示遮罩 */
+@media (max-width: 900px) and (orientation: portrait) {
   .layui-layout-admin .layui-logo {
     width: auto;
     padding-left: 10px;
@@ -312,7 +314,7 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px) and (orientation: portrait) {
   .layui-layout-right .layui-nav-item:first-child {
     display: none;
   }

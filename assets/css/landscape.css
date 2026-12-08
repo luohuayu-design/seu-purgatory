@@ -1,27 +1,81 @@
-/* ---------- 手机横屏模式：用 1200px 桌面画布缩放显示 ---------- */
+/* ---------- 手机横屏提示：竖屏时显示遮罩，横屏后使用电脑端布局 ---------- */
 
-html.landscape-pending body {
+html.rotate-pending body {
   visibility: hidden;
 }
 
-html.landscape-active body {
+html.rotate-locked,
+html.rotate-locked body {
   overflow: hidden !important;
+}
+
+html.rotate-locked body > *:not(#rotate-tip) {
+  visibility: hidden;
+}
+
+#rotate-tip {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #0b0f0d;
+  color: #f4f1e8;
+  text-align: center;
   visibility: visible;
 }
 
-#landscape-shell {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2147483000;
-  overflow: hidden;
-  background: #0b0f0d;
-  transform-origin: top left;
+#rotate-tip[hidden] {
+  display: none;
 }
 
-#landscape-shell iframe {
-  display: block;
-  border: 0;
-  background: #0b0f0d;
-  transform-origin: top left;
+#rotate-tip .rotate-phone {
+  position: relative;
+  width: 44px;
+  height: 74px;
+  margin-bottom: 22px;
+  border: 2px solid #e7c873;
+  border-radius: 8px;
+  animation: rotatePhone 2s ease-in-out infinite;
+}
+
+#rotate-tip .rotate-phone::after {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e7c873;
+  content: "";
+  transform: translateX(-50%);
+}
+
+#rotate-tip h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+#rotate-tip p {
+  margin: 0;
+  color: rgba(244, 241, 232, 0.62);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@keyframes rotatePhone {
+  0%,
+  18% {
+    transform: rotate(0);
+  }
+
+  55%,
+  100% {
+    transform: rotate(90deg);
+  }
 }

@@ -859,7 +859,7 @@ img {
 
 /* ---------- 响应式 ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 900px) and (orientation: portrait) {
   .nav-links {
     gap: 18px;
   }
@@ -889,7 +889,7 @@ img {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px) and (orientation: portrait) {
   .nav {
     padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px;
   }
@@ -1012,7 +1012,7 @@ img {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 380px) and (orientation: portrait) {
   .nav {
     padding-left: 16px;
     padding-right: 16px;
