@@ -6,112 +6,149 @@
   <title>个人中心 | SEU计划通</title>
   <meta name="description" content="SEU计划通抢导师交流关卡个人中心，模仿吴健雄学院微服务后台。">
   <link rel="icon" href="../assets/images/seu-official/seu-badge.jpg">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="../assets/vendor/layui/css/common.css">
+  <link rel="stylesheet" href="../assets/vendor/layui/css/admin.css">
   <link rel="stylesheet" href="../assets/css/mentor-admin.css">
 </head>
-<body class="admin-page">
-  <header class="admin-header">
-    <div class="admin-header-left">
-      <a class="admin-logo" href="mentor.html" title="返回抢导师交流">
-        <img src="../assets/images/seu-mentor/admin-logo.jpg" alt="">
-        <span>微服务平台</span>
-      </a>
-      <nav class="admin-topnav" aria-label="顶部导航">
-        <a href="mentor.html">首页</a>
-        <a class="is-active" href="mentor-admin.html">个人中心</a>
-      </nav>
+<body class="layui-layout-body admin-page">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-header">
+      <div class="layui-logo">
+        <img src="../assets/images/seu-mentor/admin-logo.jpg" style="width:52px;padding:2px;" alt="">
+        <span class="logo-span" style="margin-left:5px;">微服务平台</span>
+      </div>
+      <ul class="layui-nav layui-layout-left" style="padding:0;">
+        <li class="layui-nav-item layui-this"><a href="mentor-admin.html">个人中心</a></li>
+      </ul>
+      <ul class="layui-nav layui-layout-right">
+        <li class="layui-nav-item">
+          <a href="mentor.html"><i class="layui-icon layui-icon-home"></i> 首页</a>
+        </li>
+        <li class="layui-nav-item">
+          <a href="javascript:;">
+            <i class="layui-icon layui-icon-username"></i> <span>SEUer</span>
+          </a>
+          <dl class="layui-nav-child">
+            <dd>
+              <a href="../index.html"><i class="layui-icon layui-icon-close"></i> 退出</a>
+            </dd>
+          </dl>
+        </li>
+      </ul>
     </div>
-    <div class="admin-header-right">
-      <a class="admin-home" href="mentor.html">首页</a>
-      <span class="admin-user">
-        <img src="../assets/images/seu-official/seu-badge.jpg" alt="">
-        <span>SEUer</span>
-      </span>
-      <a href="../index.html">退出</a>
+
+    <div class="layui-side layui-bg-black">
+      <div class="layui-side-scroll">
+        <ul class="layui-nav layui-nav-tree" lay-shrink="all">
+          <li class="layui-nav-item layui-this"><a href="mentor-admin.html">个人中心</a></li>
+          <li class="layui-nav-item"><a href="#profile">我的信息</a></li>
+          <li class="layui-nav-item"><a href="#mentor">导师交流</a></li>
+          <li class="layui-nav-item"><a href="#records">预约记录</a></li>
+          <li class="layui-nav-item"><a href="mentor.html">返回抢导师交流</a></li>
+          <li class="layui-nav-item"><a href="../index.html">返回游戏主页</a></li>
+        </ul>
+      </div>
+      <div id="__leftCopyright">© 2026 东南大学吴健雄学院<br>SEU计划通 · 第二关</div>
     </div>
-  </header>
 
-  <div class="admin-shell">
-    <aside class="admin-side">
-      <nav class="admin-menu" aria-label="个人中心菜单">
-        <a class="is-active" href="mentor-admin.html">个人中心</a>
-        <a href="#profile">我的信息</a>
-        <a href="#mentor">导师交流</a>
-        <a href="#records">预约记录</a>
-        <a href="mentor.html">返回抢导师交流</a>
-        <a href="../index.html">返回游戏主页</a>
-      </nav>
-      <div class="admin-side-foot">© 2026 东南大学吴健雄学院<br>SEU计划通 · 第二关</div>
-    </aside>
+    <div class="layui-body">
+      <div class="admin-content">
+        <div class="admin-breadcrumb">首页 / 个人中心</div>
 
-    <main class="admin-main">
-      <div class="admin-breadcrumb">首页 / 个人中心</div>
-
-      <section class="admin-card" id="profile">
-        <div class="admin-profile-head">
-          <img class="admin-avatar" src="../assets/images/seu-official/seu-badge.jpg" alt="">
-          <div>
-            <h1>SEUer</h1>
-            <p>吴健雄学院 · 2026级本科生</p>
-          </div>
-          <span class="admin-status">已登录</span>
-        </div>
-        <dl class="admin-info-grid">
-          <div>
-            <dt>学号</dt>
-            <dd>2026XXXXXX</dd>
-          </div>
-          <div>
-            <dt>身份</dt>
-            <dd>本科生</dd>
-          </div>
-          <div>
-            <dt>学院</dt>
-            <dd>吴健雄学院</dd>
-          </div>
-          <div>
-            <dt>导师交流</dt>
-            <dd class="is-muted">未预约</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="admin-card" id="mentor">
-        <header class="admin-card-head">
-          <h2>导师交流</h2>
-          <span>12:30 开放</span>
-        </header>
-        <div class="admin-mentor-row">
-          <div class="admin-mentor-stat">
-            <span>剩余名额</span>
-            <strong>0<small>/ 3</small></strong>
-          </div>
-          <div class="admin-mentor-stat">
-            <span>排队人数</span>
-            <strong>300<small>人</small></strong>
-          </div>
-          <div class="admin-mentor-stat">
-            <span>当前状态</span>
-            <strong class="is-warning">名额已满</strong>
+        <div class="layui-card" id="profile">
+          <div class="layui-card-header">个人中心</div>
+          <div class="layui-card-body">
+            <div class="admin-profile">
+              <img class="admin-avatar" src="../assets/images/seu-official/seu-badge.jpg" alt="">
+              <div class="admin-profile-text">
+                <h2>SEUer</h2>
+                <p>吴健雄学院 · 2026级本科生</p>
+              </div>
+              <span class="layui-badge layui-bg-blue">已登录</span>
+            </div>
+            <form class="layui-form admin-form">
+              <div class="layui-form-item">
+                <label class="layui-form-label">学号</label>
+                <div class="layui-input-block">
+                  <input class="layui-input" type="text" value="2026XXXXXX" disabled>
+                </div>
+              </div>
+              <div class="layui-form-item">
+                <label class="layui-form-label">身份</label>
+                <div class="layui-input-block">
+                  <input class="layui-input" type="text" value="本科生" disabled>
+                </div>
+              </div>
+              <div class="layui-form-item">
+                <label class="layui-form-label">学院</label>
+                <div class="layui-input-block">
+                  <input class="layui-input" type="text" value="吴健雄学院" disabled>
+                </div>
+              </div>
+              <div class="layui-form-item">
+                <label class="layui-form-label">导师交流</label>
+                <div class="layui-input-block">
+                  <input class="layui-input" type="text" value="未预约" disabled>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
-        <div class="admin-actions">
-          <a class="admin-btn" href="mentor.html">返回抢导师交流</a>
-          <button class="admin-btn is-disabled" type="button" disabled>预约导师交流 · 开发中</button>
-        </div>
-      </section>
 
-      <section class="admin-card" id="records">
-        <header class="admin-card-head">
-          <h2>我的预约记录</h2>
-          <span>共 0 条</span>
-        </header>
-        <div class="admin-empty">
-          <p>暂无预约记录。</p>
-          <p>12:30 开放后，这里会出现你的导师交流预约。</p>
+        <div class="layui-card" id="mentor">
+          <div class="layui-card-header">
+            导师交流
+            <span class="admin-card-note">12:30 开放</span>
+          </div>
+          <div class="layui-card-body">
+            <div class="admin-stats">
+              <div class="admin-stat">
+                <span>剩余名额</span>
+                <strong>0<small>/ 3</small></strong>
+              </div>
+              <div class="admin-stat">
+                <span>排队人数</span>
+                <strong>300<small>人</small></strong>
+              </div>
+              <div class="admin-stat">
+                <span>当前状态</span>
+                <strong class="is-warning">名额已满</strong>
+              </div>
+            </div>
+            <div class="admin-actions">
+              <a class="layui-btn" href="mentor.html">返回抢导师交流</a>
+              <button class="layui-btn layui-btn-disabled" type="button" disabled>预约导师交流 · 开发中</button>
+            </div>
+          </div>
         </div>
-      </section>
-    </main>
+
+        <div class="layui-card" id="records">
+          <div class="layui-card-header">我的预约记录</div>
+          <div class="layui-card-body">
+            <table class="layui-table">
+              <colgroup>
+                <col>
+                <col>
+                <col>
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>导师</th>
+                  <th>交流时间</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="admin-empty" colspan="3">暂无预约记录</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </body>
 </html>

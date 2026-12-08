@@ -1,0 +1,113 @@
+html {
+    background-color: #f8f8f8;
+    color: #666;
+}
+
+.layui-fluid {
+    padding: 15px;
+}
+
+.layui-card-header {
+    position: relative;
+}
+
+.layui-card-header.layuiadmin-card-header-auto {
+    padding: 15px;
+    height: auto;
+}
+
+.layuiadmin-card-header-auto .layui-form-item:last-child {
+    margin-bottom: 0;
+}
+
+.layuiadmin-act-area {
+    padding-bottom: 10px;
+}
+
+.layui-required {
+    color: red;
+    position: absolute;
+    right: -10px;
+    top: 10px;
+}
+
+.layui-table-cell {
+    padding: 0 8px;
+}
+
+.layui-table td, .layui-table th {
+    font-size: 12px;
+}
+
+.layui-disabled-ext {
+    color: #000 !important;
+    cursor: not-allowed !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.layui-layout-admin .layui-header, .layui-bg-black, .layui-nav {
+    background-color: #327be4 !important;
+}
+
+.layui-layout-admin .layui-logo {
+    color: #fff;
+}
+
+.layui-nav-tree .layui-nav-child dd.layui-this, .layui-nav-tree .layui-nav-child dd.layui-this a,
+.layui-nav-tree .layui-this, .layui-nav-tree .layui-this > a,
+.layui-nav-tree .layui-this > a:hover {
+    background-color: #0c4eb0 !important;
+}
+
+.layui-nav-tree .layui-nav-item a:hover {
+    background-color: #0c4eb0 !important;
+}
+
+.layui-nav-tree .layui-nav-bar {
+    background-color: #ffffff !important;
+}
+
+.layui-nav .layui-this:after, .layui-nav-bar, .layui-nav-tree
+.layui-nav-itemed:after {
+    background-color: #ffffff !important;
+}
+
+.layui-btn {
+    background-color: #327be4;
+}
+
+.layui-btn-primary {
+    background-color: #fff;
+}
+
+.layui-btn-normal {
+    background-color: #00BFFF;
+}
+
+.layui-layer-btn .layui-layer-btn0 {
+    background-color: #00BFFF;
+    border-color: #00BFFF;
+}
+
+.layui-btn-warm {
+    background-color: #FF5722;
+}
+
+.layui-btn-danger {
+    background-color: #FFB800;
+}
+
+.layui-btn-disabled {
+    background-color: #FBFBFB;
+}
+
+.layui-laypage .layui-laypage-curr .layui-laypage-em {
+    background-color: #327be4 !important;
+}
+
+.layui-form {
+    font-size: 12px !important;
+}
