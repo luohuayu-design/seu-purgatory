@@ -503,8 +503,6 @@
 }
 
 .yuyue-timer {
-  margin-right: 34px;
-  margin-left: auto;
   color: #327be4;
   font-size: 15px;
   font-weight: 600;
@@ -623,6 +621,9 @@
 }
 
 .yuyue-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-top: 18px;
   margin-left: 70px;
 }
