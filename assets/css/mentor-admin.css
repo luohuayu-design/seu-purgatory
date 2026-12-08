@@ -111,6 +111,11 @@
   display: block;
 }
 
+/* 下拉菜单紧贴顶栏，避免鼠标移入时经过缝隙导致提前收起 */
+.admin-page .layui-header .layui-nav-child {
+  top: 60px;
+}
+
 /* 浮动按钮 */
 .admin-float {
   position: fixed;
