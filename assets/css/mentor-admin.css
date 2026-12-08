@@ -523,17 +523,17 @@
     opacity: 1;
   }
   25% {
-    transform: scale(1.2);
+    transform: scale(1.08);
     color: #f56c6c;
     opacity: 0.35;
   }
   50% {
-    transform: scale(1.06);
+    transform: scale(1.03);
     color: #ffb300;
     opacity: 1;
   }
   75% {
-    transform: scale(1.24);
+    transform: scale(1.1);
     color: #f56c6c;
     opacity: 0.35;
   }
