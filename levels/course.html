@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, user-scalable=yes, viewport-fit=cover">
+  <title>学生选课</title>
+  <link rel="icon" href="../assets/images/seu-official/seu-badge.jpg">
+  <link rel="stylesheet" href="../assets/vendor/xk/element-ui/theme-chalk/index.css">
+  <link rel="stylesheet" href="../assets/vendor/xk/css/index.min.css">
+  <link rel="stylesheet" href="../assets/css/course.css">
+</head>
+<body>
+  <div id="xsxkapp" class="indexPage isPc">
+    <div class="header cv-clearfix">
+      <img class="cv-pull-left logo-img" src="../assets/vendor/xk/image/logo-mini.png" alt="学生选课">
+      <a class="cv-pull-right xk-logout" href="../index.html">退出</a>
+    </div>
+
+    <div class="banner">
+      <div class="banner-bg">
+        <img src="../assets/vendor/xk/image/banner.jpg" alt="">
+        <div class="bg-blue"></div>
+      </div>
+      <div class="el-row">
+        <div class="el-col el-col-6">
+          <div class="cv-stage-cont">
+            <nav class="cv-stage-axis">
+              <div class="cv-block cv-active">
+                <div class="cv-row">
+                  <div class="cv-left"></div>
+                  <div class="cv-cycle"></div>
+                  <div class="cv-right">2026-11-12 11:10:00</div>
+                </div>
+                <div class="cv-row">
+                  <div class="cv-left">2026-2027学年春季学期预选课（准备及测试）</div>
+                  <div class="cv-line" style="height:60px;"></div>
+                  <div class="cv-right"></div>
+                </div>
+                <div class="cv-row">
+                  <div class="cv-left"></div>
+                  <div class="cv-cycle"></div>
+                  <div class="cv-right">2026-12-04 10:10:00</div>
+                </div>
+                <div class="cv-row">
+                  <div class="cv-left"></div>
+                  <div class="cv-line-dotted"></div>
+                  <div class="cv-right"></div>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+
+        <div class="el-col el-col-10">
+          <div class="cv-countDown">
+            <h2>
+              <span class="cvStageNamesf">2026-2027学年春季学期预选课（准备及测试）</span>
+              <button class="cv-btn cv-tag" type="button">进行中</button>
+            </h2>
+            <div class="cv-mb-38">
+              <div class="cv-countDown-start-text"></div>
+              <div id="cvFlipClock">
+                <span class="flipClocklabel">距离结束</span>
+                <span class="timeNUmber">0</span>
+                <span class="timeNUmber">1</span>
+                <span class="timeLabel">天</span>
+                <span class="timeNUmber">0</span>
+                <span class="timeNUmber">5</span>
+                <span class="timeLabel">小时</span>
+                <span class="timeNUmber">3</span>
+                <span class="timeNUmber">0</span>
+                <span class="timeLabel">分钟</span>
+              </div>
+            </div>
+            <div class="cv-clearfix-child">
+              <div class="cv-countDown-option">
+                <div class="cv-mb-38 lcTimeDisplay">
+                  <h3>正选</h3>
+                  <span>选课模式</span>
+                </div>
+                <div>
+                  <h5>2026-11-12 11:10:00</h5>
+                  <span>开始时间</span>
+                </div>
+              </div>
+              <div class="cv-countDown-option">
+                <div class="cv-mb-38 lcTimeDisplay">
+                  <h3>可选可退</h3>
+                  <span>选课策略</span>
+                </div>
+                <div>
+                  <h5>2026-12-04 10:10:00</h5>
+                  <span>结束时间</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="el-col el-col-8">
+          <div class="cv-user" id="stundentinfoDiv">
+            <div class="cv-clearfix">
+              <div class="cv-user-info-img cv-pull-left">
+                <img src="../assets/vendor/xk/image/male84_114.png" alt="">
+              </div>
+              <div class="cv-user-info-option cv-pull-left">
+                <h5 class="cv-mb-8">欢迎你 <span>SEUer</span></h5>
+                <div class="cv-mb-4">吴健雄学院/计算机科学与技术</div>
+                <div>2026级</div>
+              </div>
+            </div>
+
+            <div class="cv-credit-chart">
+              <div class="xk-donut"><span>15%</span></div>
+            </div>
+
+            <div class="cv-credit-info cv-clearfix cv-mb-8">
+              <div class="credit-item">
+                <div class="cv-credit-num">160</div>
+                <div class="cv-credit-caption">总学分</div>
+                <div class="cv-credit-color" style="background-color:#e6f1fd;"></div>
+              </div>
+              <div class="credit-item">
+                <div class="cv-credit-num">24.5</div>
+                <div class="cv-credit-caption">已选学分</div>
+                <div class="cv-credit-color" style="background-color:#66cccc;"></div>
+              </div>
+            </div>
+
+            <button class="el-button el-button--primary is-round courseBtn" type="button" id="courseStart">选课</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-container">
+      <div class="el-row">
+        <div class="el-col el-col-12">
+          <div class="cv-service-manual item-card">
+            <h3>操作手册</h3>
+            <div class="content">
+              <a href="javascript:;" data-toast="操作手册开发中">
+                <img src="../assets/vendor/xk/image/service-manual-bg.png" alt="">
+              </a>
+              <div class="message">
+                <div>一张图</div>
+                <div>看懂</div>
+                <div>该怎么选课</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="el-col el-col-12">
+          <div class="cv-notification item-card">
+            <h3>通知公告</h3>
+            <div class="cv-notification-list">
+              <a class="el-link el-link--primary is-underline" href="javascript:;" data-toast="通知公告开发中">
+                <span class="el-link--inner">查看更多...</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="el-row">
+        <div class="el-col el-col-12">
+          <div class="cv-problem item-card">
+            <h3>常见问题</h3>
+            <div class="cv-problem-list">
+              <a class="el-link el-link--primary is-underline" href="javascript:;" data-toast="常见问题开发中">
+                <span class="el-link--inner">查看更多...</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="el-col el-col-12">
+          <div class="cv-consulting item-card">
+            <h3>咨询方式</h3>
+            <div class="cv-consulting-content">
+              <img src="../assets/vendor/xk/image/notification-announcement-bg.png" alt="">
+              <div class="sub-title">教务处</div>
+              <div class="cv-consulting-phone">
+                <div class="cv-mb-4 line" title="四牌楼教务办：025-83794380">四牌楼教务办：025-83794380</div>
+                <div class="line" title="九龙湖教务服务大厅：025-52090218   025-52090226">九龙湖教务服务大厅：025-52090218   025-52090226</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="cv-page-footer">
+      <div class="cv-noline-tip">（本轮选课峰值人数 12876人）</div>
+      <div class="cv-copyright"></div>
+    </footer>
+  </div>
+
+  <div class="xk-mask" id="xkDialog" hidden>
+    <div class="xk-dialog" role="dialog" aria-modal="true">
+      <div class="xk-dialog-head">
+        <strong>提示</strong>
+        <button type="button" class="xk-dialog-close" id="xkDialogClose" aria-label="关闭">×</button>
+      </div>
+      <div class="xk-dialog-body" id="xkDialogBody">当前访问人数过多，请稍后再试。</div>
+      <div class="xk-dialog-foot">
+        <button type="button" class="el-button el-button--primary xk-dialog-ok" id="xkDialogOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/course.js"></script>
+</body>
+</html>

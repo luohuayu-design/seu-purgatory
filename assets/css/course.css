@@ -1,0 +1,138 @@
+body {
+  background: #fff;
+}
+
+.xk-logout {
+  position: absolute;
+  top: 0;
+  right: 32px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 60px;
+  text-decoration: none;
+}
+
+.xk-logout:hover {
+  opacity: 0.8;
+}
+
+.xk-donut {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: conic-gradient(#66cccc 0 15.3%, #e6f1fd 15.3% 100%);
+}
+
+.xk-donut::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.xk-donut span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #66cccc;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cv-page-footer {
+  padding: 0 32px 24px;
+  color: #999;
+}
+
+.xk-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.xk-mask[hidden] {
+  display: none;
+}
+
+.xk-dialog {
+  width: 420px;
+  max-width: calc(100% - 40px);
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.xk-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ebeef5;
+  color: #303133;
+  font-size: 16px;
+}
+
+.xk-dialog-close {
+  border: 0;
+  background: transparent;
+  color: #909399;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.xk-dialog-body {
+  padding: 24px 20px;
+  color: #606266;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.xk-dialog-foot {
+  padding: 0 20px 18px;
+  text-align: right;
+}
+
+.xk-dialog-ok {
+  min-width: 72px;
+}
+
+.xk-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 10000;
+  padding: 9px 18px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.xk-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
