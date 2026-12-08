@@ -554,8 +554,42 @@
 }
 
 .yuyue-field {
+  position: relative;
   display: flex;
   align-items: center;
+}
+
+.yuyue-suggest {
+  position: absolute;
+  top: 100%;
+  left: 70px;
+  z-index: 20;
+  width: 150px;
+  padding: 4px 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.yuyue-suggest[hidden] {
+  display: none;
+}
+
+.yuyue-suggest button {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.yuyue-suggest button:hover {
+  background: #f2f6fc;
 }
 
 .yuyue-field label {

@@ -233,6 +233,37 @@
   var yuyueStart = 0;
   var yuyueRaf = null;
   var yuyueDialogAction = null;
+  var yuyueSuggestBoxes = document.querySelectorAll(".yuyue-suggest");
+
+  function hideYuyueSuggests() {
+    Array.prototype.forEach.call(yuyueSuggestBoxes, function (box) {
+      box.hidden = true;
+    });
+  }
+
+  Array.prototype.forEach.call(yuyueSuggestBoxes, function (box) {
+    var field = box.closest(".yuyue-field");
+    var input = field.querySelector("input");
+    var option = box.querySelector("button");
+
+    function showSuggest() {
+      hideYuyueSuggests();
+      box.hidden = false;
+    }
+
+    input.addEventListener("focus", showSuggest);
+    input.addEventListener("click", showSuggest);
+    option.addEventListener("click", function () {
+      input.value = option.getAttribute("data-value");
+      box.hidden = true;
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest || !event.target.closest(".yuyue-field")) {
+      hideYuyueSuggests();
+    }
+  });
 
   function pad2(value) {
     return value < 10 ? "0" + value : "" + value;
@@ -260,6 +291,7 @@
     yuyueMode = mode;
     yuyueLayer.hidden = false;
     yuyueTimer.hidden = mode !== "second";
+    hideYuyueSuggests();
 
     if (yuyueRaf) {
       cancelAnimationFrame(yuyueRaf);
@@ -287,6 +319,7 @@
     if (!yuyueLayer) return;
     yuyueLayer.hidden = true;
     yuyueTimer.hidden = true;
+    hideYuyueSuggests();
     if (yuyueRaf) {
       cancelAnimationFrame(yuyueRaf);
       yuyueRaf = null;
@@ -386,6 +419,10 @@
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
+    if (document.querySelector(".yuyue-suggest:not([hidden])")) {
+      hideYuyueSuggests();
+      return;
+    }
     if (yuyueDialog && !yuyueDialog.hidden) {
       closeYuyueDialog();
       return;
