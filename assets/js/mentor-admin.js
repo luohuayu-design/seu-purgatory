@@ -214,6 +214,180 @@
     if (event.key === "Escape") closeModal();
   });
 
+  /* ---------- 预约玩法 ---------- */
+  var yuyueLayer = document.getElementById("yuyueLayer");
+  var yuyueTimer = document.getElementById("yuyueTimer");
+  var yuyueSno = document.getElementById("yuyueSno");
+  var yuyueName = document.getElementById("yuyueName");
+  var yuyuePhone = document.getElementById("yuyuePhone");
+  var yuyueSave = document.getElementById("yuyueSave");
+  var yuyueClose = document.getElementById("yuyueClose");
+  var yuyueDialog = document.getElementById("yuyueDialog");
+  var yuyueDialogBody = document.getElementById("yuyueDialogBody");
+  var yuyueDialogOk = document.getElementById("yuyueDialogOk");
+  var yuyueDialogClose = document.getElementById("yuyueDialogClose");
+  var yuyueMyRow = document.getElementById("yuyueMyRow");
+
+  var yuyueMode = "first";
+  var yuyueRecord = null;
+  var yuyueStart = 0;
+  var yuyueRaf = null;
+  var yuyueDialogAction = null;
+
+  function pad2(value) {
+    return value < 10 ? "0" + value : "" + value;
+  }
+
+  function formatYuyueTime(centiseconds) {
+    var total = 4498500 + centiseconds;
+    var cs = total % 100;
+    var seconds = Math.floor(total / 100);
+    var hh = Math.floor(seconds / 3600) % 24;
+    var mm = Math.floor((seconds % 3600) / 60);
+    var ss = seconds % 60;
+    return pad2(hh) + ":" + pad2(mm) + ":" + pad2(ss) + "." + pad2(cs);
+  }
+
+  function tickYuyueTimer() {
+    if (yuyueTimer.hidden) return;
+    var cs = Math.floor((performance.now() - yuyueStart) / 10);
+    yuyueTimer.textContent = formatYuyueTime(cs);
+    yuyueRaf = requestAnimationFrame(tickYuyueTimer);
+  }
+
+  function openYuyue(mode) {
+    if (!yuyueLayer) return;
+    yuyueMode = mode;
+    yuyueLayer.hidden = false;
+    yuyueTimer.hidden = mode !== "second";
+
+    if (yuyueRaf) {
+      cancelAnimationFrame(yuyueRaf);
+      yuyueRaf = null;
+    }
+
+    if (mode === "second") {
+      yuyueStart = performance.now();
+      yuyueTimer.textContent = "12:29:45.00";
+      yuyueRaf = requestAnimationFrame(tickYuyueTimer);
+    }
+
+    if (yuyueRecord) {
+      yuyueSno.value = yuyueRecord.sno;
+      yuyueName.value = yuyueRecord.name;
+      yuyuePhone.value = yuyueRecord.phone;
+    } else {
+      yuyueSno.value = "";
+      yuyueName.value = "";
+      yuyuePhone.value = "";
+    }
+  }
+
+  function closeYuyue() {
+    if (!yuyueLayer) return;
+    yuyueLayer.hidden = true;
+    yuyueTimer.hidden = true;
+    if (yuyueRaf) {
+      cancelAnimationFrame(yuyueRaf);
+      yuyueRaf = null;
+    }
+  }
+
+  function showYuyueDialog(message, options) {
+    options = options || {};
+    yuyueDialogBody.textContent = message;
+    yuyueDialogOk.textContent = options.okText || "确定";
+    yuyueDialogAction = options.onOk || null;
+    yuyueDialog.hidden = false;
+  }
+
+  function closeYuyueDialog() {
+    if (!yuyueDialog) return;
+    yuyueDialog.hidden = true;
+    yuyueDialogAction = null;
+  }
+
+  function saveYuyue() {
+    var sno = yuyueSno.value.trim();
+    var name = yuyueName.value.trim();
+    var phone = yuyuePhone.value.trim();
+
+    if (!sno || !name || !/^1[3-9]\d{9}$/.test(phone)) {
+      showToast("没有填写完成");
+      return;
+    }
+
+    if (yuyueMode === "first") {
+      yuyueRecord = { sno: sno, name: name, phone: phone };
+      if (yuyueMyRow) yuyueMyRow.hidden = false;
+      showYuyueDialog("抱歉，服务器发生内部错误，我们将尽快修复");
+      return;
+    }
+
+    var elapsed = (performance.now() - yuyueStart) / 1000;
+
+    if (elapsed < 15) {
+      showYuyueDialog(
+        "预约失败: 不在可报名时间【2026-12-32 12:30至2026-12-32 13:30】内。"
+      );
+      return;
+    }
+
+    var success = false;
+    if (elapsed < 15.2) {
+      success = true;
+    } else if (elapsed < 15.3) {
+      success = Math.random() < 0.8;
+    } else if (elapsed < 15.5) {
+      success = Math.random() < 0.3;
+    }
+
+    if (!success) {
+      showYuyueDialog("预约人数已满。");
+      return;
+    }
+
+    showYuyueDialog("预约成功");
+    setTimeout(function () {
+      closeYuyueDialog();
+      showYuyueDialog("恭喜你抢到导师交流了，请返回主菜单", {
+        okText: "返回主菜单",
+        onOk: function () {
+          window.location.href = "../index.html";
+        }
+      });
+    }, 3000);
+  }
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-yuyue-mode]"),
+    function (button) {
+      button.addEventListener("click", function () {
+        openYuyue(this.getAttribute("data-yuyue-mode"));
+      });
+    }
+  );
+
+  if (yuyueSave) yuyueSave.addEventListener("click", saveYuyue);
+  if (yuyueClose) yuyueClose.addEventListener("click", closeYuyue);
+  if (yuyueDialogClose) yuyueDialogClose.addEventListener("click", closeYuyueDialog);
+  if (yuyueDialogOk) {
+    yuyueDialogOk.addEventListener("click", function () {
+      var action = yuyueDialogAction;
+      closeYuyueDialog();
+      if (action) action();
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (yuyueDialog && !yuyueDialog.hidden) {
+      closeYuyueDialog();
+      return;
+    }
+    if (yuyueLayer && !yuyueLayer.hidden) closeYuyue();
+  });
+
   var backTop = document.getElementById("adminBackTop");
   if (backTop) {
     backTop.addEventListener("click", function () {

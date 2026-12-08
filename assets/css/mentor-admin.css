@@ -397,12 +397,14 @@
   display: inline-block;
   height: 24px;
   padding: 0 10px;
+  border: 0;
   border-radius: 2px;
   background: #327be4;
   color: #fff;
   font-size: 12px;
   line-height: 24px;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .admin-op-btn:hover {
@@ -440,6 +442,208 @@
   background: #327be4;
   border: 0;
   color: #fff;
+}
+
+/* ---------- 预约填写与提示弹层 ---------- */
+
+.yuyue-layer,
+.yuyue-dialog {
+  position: fixed;
+  inset: 0;
+}
+
+.yuyue-layer {
+  z-index: 3200;
+}
+
+.yuyue-dialog {
+  z-index: 3300;
+}
+
+.yuyue-layer[hidden],
+.yuyue-dialog[hidden] {
+  display: none;
+}
+
+.yuyue-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.yuyue-box {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  width: calc(100% - 280px);
+  max-width: 1000px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
+  transform: translateX(calc(-50% + 100px));
+}
+
+.yuyue-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.yuyue-head strong {
+  color: #333;
+  font-size: 14px;
+}
+
+.yuyue-timer {
+  margin-right: 34px;
+  margin-left: auto;
+  color: #327be4;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.yuyue-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #999;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.yuyue-body {
+  padding: 26px 34px 20px;
+}
+
+.yuyue-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 46px;
+}
+
+.yuyue-field {
+  display: flex;
+  align-items: center;
+}
+
+.yuyue-field label {
+  min-width: 60px;
+  margin-right: 10px;
+  color: #666;
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.yuyue-field input {
+  width: 150px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px;
+  font-size: 13px;
+  outline: 0;
+}
+
+.yuyue-field input:focus {
+  border-color: #327be4;
+}
+
+.yuyue-required {
+  margin-left: 6px;
+  color: #f56c6c;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.yuyue-actions {
+  margin-top: 18px;
+}
+
+.yuyue-save {
+  height: 30px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 2px;
+  background: #327be4;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.yuyue-dialog-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.yuyue-dialog-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -50%);
+}
+
+.yuyue-dialog-head {
+  position: relative;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid #f2f2f2;
+  line-height: 40px;
+}
+
+.yuyue-dialog-head strong {
+  color: #333;
+  font-size: 14px;
+}
+
+.yuyue-dialog-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #999;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.yuyue-dialog-body {
+  min-height: 50px;
+  padding: 20px 16px;
+  color: #333;
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.yuyue-dialog-foot {
+  padding: 0 14px 12px;
+  text-align: right;
+}
+
+.yuyue-dialog-ok {
+  height: 28px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 2px;
+  background: #327be4;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
 }
 
 /* 竖屏手机兜底：正常会显示横屏提示遮罩 */

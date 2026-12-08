@@ -190,12 +190,12 @@
               <tbody>
                 <tr>
                   <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
-                  <td>王海明</td>
-                  <td>2026-12-11 18:30-20:00</td>
-                  <td>2026-12-04 12:30:00</td>
+                  <td>SEU奶蛙</td>
+                  <td>2027-02-29 18:30-20:00</td>
+                  <td>2026-12-32 12:30:00</td>
                   <td>80</td>
                   <td>80</td>
-                  <td><span class="admin-tag is-ordered">已预约</span></td>
+                  <td><button type="button" class="admin-op-btn" data-yuyue-mode="first">预约</button></td>
                   <td></td>
                 </tr>
                 <tr>
@@ -395,6 +395,13 @@
                 </tr>
               </thead>
               <tbody>
+                <tr id="yuyueMyRow" hidden>
+                  <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
+                  <td>SEU奶蛙</td>
+                  <td>2027-02-29 18:30:00-2027-02-29 20:00:00</td>
+                  <td>预填写</td>
+                  <td><button type="button" class="admin-op-btn" data-yuyue-mode="second">预约</button></td>
+                </tr>
                 <tr>
                   <td class="admin-batch">“健雄书院导师交流时间第207期”</td>
                   <td>王海明</td>
@@ -538,6 +545,53 @@
       <div class="admin-modal-body" id="adminModalBody"></div>
       <div class="admin-modal-foot">
         <button type="button" class="layui-btn layui-btn-sm" data-close="1">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="yuyue-layer" id="yuyueLayer" hidden>
+    <div class="yuyue-mask"></div>
+    <div class="yuyue-box" role="dialog" aria-modal="true" aria-labelledby="yuyueTitle">
+      <div class="yuyue-head">
+        <strong id="yuyueTitle">预约</strong>
+        <span class="yuyue-timer" id="yuyueTimer" hidden>12:29:45.00</span>
+        <button type="button" class="yuyue-close" id="yuyueClose" aria-label="关闭">×</button>
+      </div>
+      <div class="yuyue-body">
+        <div class="yuyue-form">
+          <div class="yuyue-field">
+            <label for="yuyueSno">学号</label>
+            <input type="text" id="yuyueSno" inputmode="numeric" placeholder="请输入学号" autocomplete="off">
+            <em class="yuyue-required">*</em>
+          </div>
+          <div class="yuyue-field">
+            <label for="yuyueName">姓名</label>
+            <input type="text" id="yuyueName" placeholder="请输入姓名" autocomplete="off">
+            <em class="yuyue-required">*</em>
+          </div>
+          <div class="yuyue-field">
+            <label for="yuyuePhone">手机号码</label>
+            <input type="text" id="yuyuePhone" inputmode="numeric" placeholder="请输入手机号码" autocomplete="off">
+            <em class="yuyue-required">*</em>
+          </div>
+        </div>
+        <div class="yuyue-actions">
+          <button type="button" class="yuyue-save" id="yuyueSave">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yuyue-dialog" id="yuyueDialog" hidden>
+    <div class="yuyue-dialog-mask"></div>
+    <div class="yuyue-dialog-box" role="alertdialog" aria-modal="true">
+      <div class="yuyue-dialog-head">
+        <strong>信息</strong>
+        <button type="button" class="yuyue-dialog-close" id="yuyueDialogClose" aria-label="关闭">×</button>
+      </div>
+      <div class="yuyue-dialog-body" id="yuyueDialogBody"></div>
+      <div class="yuyue-dialog-foot">
+        <button type="button" class="yuyue-dialog-ok" id="yuyueDialogOk">确定</button>
       </div>
     </div>
   </div>
