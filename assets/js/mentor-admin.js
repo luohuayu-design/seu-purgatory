@@ -372,12 +372,12 @@
     }
 
     var success = false;
-    if (elapsed < 15.2) {
+    if (elapsed < 15.1) {
       success = true;
+    } else if (elapsed < 15.2) {
+      success = Math.random() < 0.6;
     } else if (elapsed < 15.3) {
-      success = Math.random() < 0.8;
-    } else if (elapsed < 15.5) {
-      success = Math.random() < 0.3;
+      success = Math.random() < 0.2;
     }
 
     if (!success) {
